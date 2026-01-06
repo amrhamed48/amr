@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Amr Abdelhamid El-Shabrawy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="en">
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="home-en.html">
+                <img src="images/logo.svg" alt="Amr El-Shabrawy" width="40" height="40">
+                <span class="brand">Amr El-Shabrawy</span>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="home-en.html">Home</a></li>
+                    <li><a href="about-en.html">About</a></li>
+                    <li><a href="projects-en.html">Projects</a></li>
+                    <li><a href="contact-en.html">Contact</a></li>
+                    <li><a href="admin-en.html">Admin</a></li>
+                    <li><a href="subscribers-en.html">Subscribers</a></li>
+                    <li><a href="index.html">Login</a></li>
+                    <li><a href="admin.html">العربية</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a class="btn" href="admin-en.html">Admin</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+                <button class="menu-toggle" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="admin">
+            <h1>Admin Panel</h1>
+            <p>Welcome to your admin panel. You can manage the site and users from here.</p>
+            <div class="admin-options">
+                <div class="option">
+                    <h3>User Management</h3>
+                    <p>View and manage user accounts.</p>
+                    <a href="subscribers-en.html" class="btn">View Subscribers</a>
+                </div>
+                <div class="option">
+                    <h3>Project Management</h3>
+                    <p>Add or edit projects.</p>
+                    <a href="projects-en.html" class="btn">Manage Projects</a>
+                </div>
+                <div class="option">
+                    <h3>Task Management</h3>
+                    <p>Review and update the task list.</p>
+                    <a href="home-en.html#tasks" class="btn">View Tasks</a>
+                </div>
+                <div class="option">
+                    <h3>Site Statistics</h3>
+                    <p>View visitor and performance statistics.</p>
+                    <button class="btn">View Statistics</button>
+                </div>
+                <div class="option">
+                    <h3>Clear Subscribers</h3>
+                    <p>Clear all subscribers from the list.</p>
+                    <button class="btn" onclick="clearSubscribers()">Clear</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Amr Abdelhamid El-Shabrawy Engineer. All rights reserved.</p>
+    </footer>
+    <script>
+        function clearSubscribers() {
+            if (confirm('Are you sure you want to clear the subscriber list?')) {
+                localStorage.removeItem('subscribers');
+                alert('Subscriber list has been cleared.');
+                window.location.reload(); // Reload the page
+            }
+        }
+    </script>
+    <script src="theme.js"></script>
+</body>
+</html></content>

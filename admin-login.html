@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دخول الإدارة - عمرو عبدالحميد الشبراوي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+    <div class="container">
+        <h1>دخول الإدارة</h1>
+        <div class="form-container">
+            <div id="admin-login-form" class="form active">
+                <h2>تسجيل دخول الإدارة</h2>
+                <form id="admin-login" onsubmit="return validateAdminLogin()">
+                    <div class="input-group">
+                        <label for="admin-email">البريد الإلكتروني:</label>
+                        <input type="email" id="admin-email" name="email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-password">كلمة المرور:</label>
+                        <input type="password" id="admin-password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn">دخول</button>
+                </form>
+                <p id="error-message" style="color: red; display: none;">بيانات الدخول غير صحيحة.</p>
+                <p>إذا لم يكن لديك حساب إداري، <a href="admin-signup.html">سجل هنا</a>.</p>
+            </div>
+        </div>
+    </div>
+    <script>
+        function validateAdminLogin() {
+            const email = document.getElementById('admin-email').value;
+            const password = document.getElementById('admin-password').value;
+            const errorMessage = document.getElementById('error-message');
+
+            let admins = JSON.parse(localStorage.getItem('admins')) || [];
+
+            // إذا لم يكن هناك إداريون، أضف إداري افتراضي
+            if (admins.length === 0) {
+                const defaultAdmin = {
+                    username: 'admin',
+                    email: 'admin@elshabrawy.com',
+                    password: 'admin123',
+                    date: new Date().toLocaleDateString('ar-EG')
+                };
+                admins.push(defaultAdmin);
+                localStorage.setItem('admins', JSON.stringify(admins));
+                alert('تم إنشاء حساب إداري افتراضي. البريد: admin@elshabrawy.com، كلمة المرور: admin123');
+            }
+
+            const admin = admins.find(a => a.email === email && a.password === password);
+
+            if (admin) {
+                // توجيه إلى صفحة الإدارة
+                window.location.href = 'admin.html';
+                return false; // منع إرسال النموذج
+            } else {
+                errorMessage.style.display = 'block';
+                return false;
+            }
+        }
+    </script>
+    <script src="theme.js"></script>
+</body>
+</html></content>

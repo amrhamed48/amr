@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قائمة الانتظار - عمرو عبدالحميد الشبراوي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="home.html">
+                <img src="images/logo.svg" alt="عمرو الشبراوي" width="40" height="40">
+                <span class="brand">عمرو الشبراوي</span>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="home.html">الرئيسية</a></li>
+                    <li><a href="about.html">حولي</a></li>
+                    <li><a href="projects.html">المشاريع</a></li>
+                    <li><a href="contact.html">اتصل بي</a></li>
+                    <li><a href="admin.html">الإدارة</a></li>
+                    <li><a href="subscribers.html">المشتركون</a></li>
+                    <li><a href="index.html">تسجيل الدخول</a></li>
+                    <li><a href="home-en.html">English</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a class="btn" href="pending.html">قائمة الانتظار</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+                <button class="menu-toggle" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="subscribers">
+            <h1>قائمة الانتظار</h1>
+            <p>الحسابات المعلقة بانتظار الموافقة.</p>
+            <button class="btn" onclick="loadPending()">تحديث القائمة</button>
+            <table class="subscriber-table" id="pending-table">
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>رقم المحمول</th>
+                        <th>تاريخ التسجيل</th>
+                        <th>الإجراءات</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                </thead>
+                <tbody id="pending-tbody">
+                    <!-- البيانات ستُضاف هنا ديناميكياً -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 عمرو عبدالحميد الشبراوي المهندس. جميع الحقوق محفوظة.</p>
+    </footer>
+    <script>
+        function loadPending() {
+            const tbody = document.getElementById('pending-tbody');
+            tbody.innerHTML = ''; // مسح المحتوى السابق
+            let subscribers = JSON.parse(localStorage.getItem('subscribers'));
+
+            if (!localStorage.getItem('subscribers')) {
+                // بيانات افتراضية للمرة الأولى فقط
+                subscribers = [
+                    { name: 'أحمد محمد', email: 'ahmed@example.com', mobile: '0123456789', status: 'active', date: '2023-01-15', device: { userAgent: 'Default', platform: 'Unknown', language: 'ar', cookieEnabled: true, screenWidth: 1920, screenHeight: 1080, timestamp: '2023-01-15T00:00:00.000Z' } },
+                    { name: 'فاطمة علي', email: 'fatima@example.com', mobile: '0987654321', status: 'active', date: '2023-02-20', device: { userAgent: 'Default', platform: 'Unknown', language: 'ar', cookieEnabled: true, screenWidth: 1920, screenHeight: 1080, timestamp: '2023-02-20T00:00:00.000Z' } },
+                    { name: 'محمد حسن', email: 'mohamed@example.com', mobile: '0555123456', status: 'disabled', date: '2023-03-10', device: { userAgent: 'Default', platform: 'Unknown', language: 'ar', cookieEnabled: true, screenWidth: 1920, screenHeight: 1080, timestamp: '2023-03-10T00:00:00.000Z' } },
+                    { name: 'سارة أحمد', email: 'sara@example.com', mobile: '0777888999', status: 'active', date: '2023-04-05', device: { userAgent: 'Default', platform: 'Unknown', language: 'ar', cookieEnabled: true, screenWidth: 1920, screenHeight: 1080, timestamp: '2023-04-05T00:00:00.000Z' } },
+                    { name: 'علي محمود', email: 'ali@example.com', mobile: '0111223344', status: 'pending', date: '2023-05-12', device: { userAgent: 'Default', platform: 'Unknown', language: 'ar', cookieEnabled: true, screenWidth: 1920, screenHeight: 1080, timestamp: '2023-05-12T00:00:00.000Z' } }
+                ];
+                localStorage.setItem('subscribers', JSON.stringify(subscribers));
+            }
+
+            if (subscribers && subscribers.length > 0) {
+                subscribers.forEach((subscriber, index) => {
+                    if (subscriber.status !== 'pending') return;
+
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${subscriber.name}</td>
+                        <td>${subscriber.email || 'غير محدد'}</td>
+                        <td>${subscriber.mobile || 'غير محدد'}</td>
+                        <td>${subscriber.date}</td>
+                        <td>
+                            <button class="btn-small approve" onclick="approveSubscriber(${index})">موافقة</button>
+                            <button class="btn-small reject" onclick="rejectSubscriber(${index})">رفض</button>
+                        </td>
+                        <td><button class="btn-small" onclick="showDetails(${index})">عرض</button></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+        }
+
+        function approveSubscriber(index) {
+            let subscribers = JSON.parse(localStorage.getItem('subscribers')) || [];
+            subscribers[index].status = 'active';
+            localStorage.setItem('subscribers', JSON.stringify(subscribers));
+            loadPending(); // إعادة تحميل القائمة
+        }
+
+        function rejectSubscriber(index) {
+            if (confirm('هل أنت متأكد من رفض هذا المشترك؟ سيتم حذفه.')) {
+                let subscribers = JSON.parse(localStorage.getItem('subscribers')) || [];
+                subscribers.splice(index, 1);
+                localStorage.setItem('subscribers', JSON.stringify(subscribers));
+                loadPending(); // إعادة تحميل القائمة
+            }
+        }
+
+        function showDetails(index) {
+            const subscribers = JSON.parse(localStorage.getItem('subscribers')) || [];
+            const subscriber = subscribers[index];
+            if (subscriber && subscriber.device) {
+                const device = subscriber.device;
+                alert(`بيانات الجهاز لـ ${subscriber.name}:
+- المتصفح: ${device.userAgent}
+- المنصة: ${device.platform}
+- اللغة: ${device.language}
+- الكوكيز مفعلة: ${device.cookieEnabled}
+- حجم الشاشة: ${device.screenWidth}x${device.screenHeight}
+- الطابع الزمني: ${device.timestamp}`);
+            } else {
+                alert('لا توجد بيانات جهاز متاحة.');
+            }
+        }
+
+        // تحميل البيانات عند تحميل الصفحة
+        window.onload = loadPending;
+    </script>
+    <script src="theme.js"></script>
+</body>
+</html>

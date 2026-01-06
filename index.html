@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام تسجيل الدخول</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="home.html">
+                <img src="images/logo.svg" alt="عمرو الشبراوي" width="40" height="40">
+                <span class="brand">عمرو الشبراوي</span>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="home.html">الرئيسية</a></li>
+                    <li><a href="about.html">حولي</a></li>
+                    <li><a href="projects.html">المشاريع</a></li>
+                    <li><a href="contact.html">اتصل بي</a></li>
+                    <li><a href="index.html">تسجيل الدخول</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="social-icons">
+                    <a class="social-icon" href="https://instagram.com/yourhandle" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm6-.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg></a>
+                    <a class="social-icon" href="https://facebook.com/yourhandle" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8.1v-2.9h2.4V9.2c0-2.4 1.4-3.7 3.6-3.7 1 0 2 .08 2 .08v2.2h-1.1c-1.1 0-1.4.7-1.4 1.4v1.7h2.4l-.4 2.9h-2v7A10 10 0 0 0 22 12z"/></svg></a>
+                    <a class="social-icon" href="https://twitter.com/yourhandle" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M22 5.8c-.6.3-1.1.5-1.8.7.6-.4 1.1-1 1.3-1.7-.6.4-1.3.7-2 .9C18.7 4.7 17.8 4 16.7 4c-1.6 0-2.9 1.3-2.9 2.9 0 .2 0 .5.1.7C10 7.6 7 6 5 3.7c-.3.5-.4 1.1-.4 1.8 0 1.2.6 2.2 1.6 2.8-.5 0-1-.1-1.4-.4v.1c0 1.6 1.1 2.9 2.6 3.2-.3.1-.6.1-.9.1-.2 0-.4 0-.6-.1.4 1.2 1.6 2.1 3.1 2.1-1.1.9-2.4 1.4-3.9 1.4H6c1.5.9 3.3 1.4 5.2 1.4 6.2 0 9.6-5.1 9.6-9.6v-.4c.7-.5 1.2-1.2 1.7-2z"/></svg></a>
+                    <a class="social-icon" href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6.94 6.5A1.94 1.94 0 1 1 6.94 2.62 1.94 1.94 0 0 1 6.94 6.5zM4 8.98h6v12H4v-12zM14.5 9c1.8 0 3 1 3 3.1v8.9h-4v-7c0-1-.4-1.5-1-1.5s-1 .6-1 1.5v7H9V9h4v1.3c.5-.8 1.4-1.3 1.9-1.3z"/></svg></a>
+                </div>
+                <a class="btn" href="index.html">دخول</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="تبديل وضع العرض">🌙</button>
+            </div>
+        </div>
+    </header>
+    <div class="container">
+        <h1>نظام تسجيل الدخول</h1>
+        <div class="login-photo">
+            <img src="https://source.unsplash.com/150x150/?coder,developer,avatar&sig=1" alt="صورة شخصية" onerror="this.src='https://via.placeholder.com/150?text=Avatar'" />
+        </div>
+        <div class="form-container">
+            <div id="login-form" class="form active">
+                <h2>تسجيل الدخول</h2>
+                <form action="#" method="post" onsubmit="return handleLogin()">
+                    <div class="input-group">
+                        <label for="login-username">اسم المستخدم:</label>
+                        <input type="text" id="login-username" name="username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="login-password">كلمة المرور:</label>
+                        <input type="password" id="login-password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn">
+                        <span class="btn-icon" aria-hidden="true">
+                            <!-- login SVG -->
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M10 17l5-5-5-5v10zM6 19h2V5H6v14z"/></svg>
+                        </span>
+                        دخول
+                    </button>
+                </form>
+                <p>ليس لديك حساب؟ <a href="#" onclick="showSignup()">سجل الآن</a></p>
+            </div>
+            <div id="signup-form" class="form">
+                <h2>تسجيل مستخدم جديد</h2>
+                <form action="#" method="post" onsubmit="return handleSignup()">
+                    <div class="input-group">
+                        <label for="signup-username">اسم المستخدم:</label>
+                        <input type="text" id="signup-username" name="username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-email">البريد الإلكتروني:</label>
+                        <input type="email" id="signup-email" name="email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-mobile">رقم المحمول:</label>
+                        <input type="tel" id="signup-mobile" name="mobile" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="signup-password">كلمة المرور:</label>
+                        <input type="password" id="signup-password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn">
+                        <span class="btn-icon" aria-hidden="true">
+                            <!-- signup SVG (user +) -->
+                            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M15 14c2.7 0 8 1.3 8 4v2H2v-2c0-2.7 5.3-4 8-4 1.7 0 3.4.3 4 .8V13c0-2-1.5-4-4-4s-4 2-4 4v1c.6-.5 2.3-.8 4-.8zm-3-9a3 3 0 110 6 3 3 0 010-6zM20 8v2h-2v2h-2V10h-2V8h2V6h2v2z"/></svg>
+                        </span>
+                        تسجيل
+                    </button>
+                </form>
+                <p>لديك حساب بالفعل؟ <a href="#" onclick="showLogin()">سجل الدخول</a></p>
+                <p>للإدارة: <a href="admin-login.html">دخول الإدارة</a></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        function showSignup() {
+            document.getElementById('login-form').classList.remove('active');
+            document.getElementById('signup-form').classList.add('active');
+        }
+        function showLogin() {
+            document.getElementById('signup-form').classList.remove('active');
+            document.getElementById('login-form').classList.add('active');
+        }
+
+        function handleLogin() {
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+
+            const subscribers = JSON.parse(localStorage.getItem('subscribers')) || [];
+            const subscriber = subscribers.find(s => s.name === username && s.password === password);
+
+            if (subscriber) {
+                if (subscriber.status === 'active') {
+                    // حفظ بيانات المستخدم في sessionStorage
+                    sessionStorage.setItem('currentUser', JSON.stringify(subscriber));
+                    // توجيه إلى الصفحة الرئيسية
+                    window.location.href = 'home.html';
+                    return false;
+                } else if (subscriber.status === 'pending') {
+                    alert('حسابك قيد المراجعة. انتظر موافقة الإدارة.');
+                    return false;
+                } else {
+                    alert('حسابك معطل. اتصل بالإدارة.');
+                    return false;
+                }
+            } else {
+                alert('بيانات الدخول غير صحيحة.');
+                return false;
+            }
+        }
+
+        function handleSignup() {
+            const username = document.getElementById('signup-username').value;
+            const email = document.getElementById('signup-email').value;
+            const mobile = document.getElementById('signup-mobile').value;
+            const password = document.getElementById('signup-password').value;
+
+            if (username && email && mobile && password) {
+                // جمع بيانات الجهاز
+                const deviceData = {
+                    userAgent: navigator.userAgent,
+                    platform: navigator.platform,
+                    language: navigator.language,
+                    cookieEnabled: navigator.cookieEnabled,
+                    screenWidth: screen.width,
+                    screenHeight: screen.height,
+                    ip: 'غير متاح (يحتاج خادم)', // IP يحتاج backend
+                    timestamp: new Date().toISOString()
+                };
+
+                // إضافة المستخدم إلى localStorage
+                let subscribers = JSON.parse(localStorage.getItem('subscribers')) || [];
+                const newSubscriber = {
+                    name: username,
+                    email: email,
+                    mobile: mobile,
+                    password: password, // ملاحظة: حفظ كلمة المرور غير آمن، لأغراض العرض فقط
+                    status: 'pending',
+                    date: new Date().toISOString().split('T')[0],
+                    device: deviceData
+                };
+                subscribers.push(newSubscriber);
+                localStorage.setItem('subscribers', JSON.stringify(subscribers));
+
+                console.log('تم حفظ المشترك الجديد:', newSubscriber); // للتحقق
+                alert('تم التسجيل بنجاح! انتظر موافقة الإدارة قبل تسجيل الدخول.');
+                // لا توجيه إلى home.html، ابق في الصفحة
+                return false;
+            } else {
+                alert('يرجى ملء جميع الحقول.');
+                return false;
+            }
+        }
+    </script>
+    <script src="theme.js"></script>
+</body>
+</html>

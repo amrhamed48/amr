@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الإدارة - عمرو عبدالحميد الشبراوي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="home.html">
+                <img src="images/logo.svg" alt="عمرو الشبراوي" width="40" height="40">
+                <span class="brand">عمرو الشبراوي</span>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="home.html">الرئيسية</a></li>
+                    <li><a href="about.html">حولي</a></li>
+                    <li><a href="projects.html">المشاريع</a></li>
+                    <li><a href="contact.html">اتصل بي</a></li>
+                    <li><a href="admin.html">الإدارة</a></li>
+                    <li><a href="subscribers.html">المشتركون</a></li>
+                    <li><a href="index.html">تسجيل الدخول</a></li>
+                    <li><a href="home-en.html">English</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a class="btn" href="admin.html">لوحة الإدارة</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+                <button class="menu-toggle" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="admin">
+            <h1>لوحة الإدارة</h1>
+            <p>مرحباً بك في لوحة الإدارة الخاصة بك. يمكنك إدارة الموقع والمستخدمين من هنا.</p>
+            <div class="admin-options">
+                <div class="option">
+                    <h3>إدارة الإداريين</h3>
+                    <p>عرض وإدارة حسابات الإداريين.</p>
+                    <a href="admins.html" class="btn">عرض الإداريين</a>
+                </div>
+                <div class="option">
+                    <h3>قائمة الانتظار</h3>
+                    <p>مراجعة الحسابات المعلقة للموافقة أو الرفض.</p>
+                    <a href="pending.html" class="btn">عرض قائمة الانتظار</a>
+                </div>
+                <div class="option">
+                    <h3>إدارة المشاريع</h3>
+                    <p>إضافة أو تعديل المشاريع.</p>
+                    <a href="projects.html" class="btn">إدارة المشاريع</a>
+                </div>
+                <div class="option">
+                    <h3>إدارة المهام</h3>
+                    <p>مراجعة وتحديث قائمة المهام.</p>
+                    <a href="home.html#tasks" class="btn">عرض المهام</a>
+                </div>
+                <div class="option">
+                    <h3>إحصائيات الموقع</h3>
+                    <p>عرض إحصائيات الزوار والأداء.</p>
+                    <button class="btn">عرض الإحصائيات</button>
+                </div>
+                <div class="option">
+                    <h3>تفريغ المشتركين</h3>
+                    <p>مسح جميع المشتركين من القائمة.</p>
+                    <button class="btn" onclick="clearSubscribers()">تفريغ</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 عمرو عبدالحميد الشبراوي المهندس. جميع الحقوق محفوظة.</p>
+    </footer>
+    <script>
+        function clearSubscribers() {
+            if (confirm('هل أنت متأكد من تفريغ قائمة المشتركين؟')) {
+                localStorage.removeItem('subscribers');
+                alert('تم تفريغ قائمة المشتركين.');
+                window.location.reload(); // إعادة تحميل الصفحة
+            }
+        }
+    </script>
+    <script src="theme.js"></script>
+</body>
+</html></content>
+    

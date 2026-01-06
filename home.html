@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة الرئيسية - موقع مهندس البرمجيات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="home.html">
+                <img src="images/logo.svg" alt="عمرو الشبراوي" width="40" height="40">
+                <span class="brand">عمرو الشبراوي</span>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="home.html">الرئيسية</a></li>
+                    <li><a href="about.html">حولي</a></li>
+                    <li><a href="projects.html">المشاريع</a></li>
+                    <li><a href="contact.html">اتصل بي</a></li>
+                    <li><a href="admin-login.html">الإدارة</a></li>
+                    <li><a href="subscribers.html">المشتركون</a></li>
+                    <li><a href="index.html">تسجيل الدخول</a></li>
+                    <li><a href="home-en.html">English</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a class="btn" href="projects.html">مشاريعي</a>
+                <button id="theme-toggle" class="theme-toggle" aria-label="تبديل وضع العرض">🌙</button>
+                <button class="menu-toggle" aria-label="قائمة">☰</button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="hero hero-cta">
+            <div class="hero-text">
+                <h1>أنا عمرو الشبراوي — مهندس برمجيات ومطوّر واجهات حديثة</h1>
+                <p class="lead">أبني تطبيقات ويب سريعة وقابلة للتوسع باستخدام أفضل الممارسات. استكشف مشاريعي أو تواصل معي لبدء مشروعك القادم.</p>
+                <div class="hero-ctas">
+                    <a class="btn" href="projects.html">مشاريعي</a>
+                    <a class="btn btn-ghost" href="contact.html">تواصل الآن</a>
+                </div>
+            </div>
+            <div class="hero-media">
+                <img src="https://source.unsplash.com/560x420/?developer,workspace&sig=9" alt="مصمم واجهات" onerror="this.src='https://via.placeholder.com/560x420?text=Developer'">
+            </div>
+        </section>
+        <section class="user-info" id="user-info" style="display: none;">
+            <h2>بياناتك الشخصية</h2>
+            <div class="user-details">
+                <p><strong>الاسم:</strong> <span id="user-name"></span></p>
+                <p><strong>البريد الإلكتروني:</strong> <span id="user-email"></span></p>
+                <p><strong>رقم المحمول:</strong> <span id="user-mobile"></span></p>
+                <p><strong>تاريخ التسجيل:</strong> <span id="user-date"></span></p>
+                <p><strong>الحالة:</strong> <span id="user-status"></span></p>
+            </div>
+            <button class="btn" onclick="logout()">تسجيل الخروج</button>
+        </section>
+        <section class="tasks">
+            <h2>قائمة المهام</h2>
+            <ul class="task-list">
+                <li class="task-item">
+                    <input type="checkbox" id="task1">
+                    <label for="task1">تطوير نظام تسجيل الدخول باستخدام C++</label>
+                </li>
+                <li class="task-item">
+                    <input type="checkbox" id="task2">
+                    <label for="task2">تصميم واجهة مستخدم احترافية للموقع</label>
+                </li>
+                <li class="task-item">
+                    <input type="checkbox" id="task3">
+                    <label for="task3">إضافة دعم للعديد من اللغات في التطبيق</label>
+                </li>
+                <li class="task-item">
+                    <input type="checkbox" id="task4">
+                    <label for="task4">تحسين الأداء وتحسين الكود</label>
+                </li>
+                <li class="task-item">
+                    <input type="checkbox" id="task5">
+                    <label for="task5">إنشاء نظام إدارة المهام اليومية</label>
+                </li>
+                <li class="task-item">
+                    <input type="checkbox" id="task6">
+                    <label for="task6">تطوير تطبيق ويب لإدارة المشاريع</label>
+                </li>
+                <li class="task-item">
+                    <input type="checkbox" id="task7">
+                    <label for="task7">دراسة تقنيات الذكاء الاصطناعي في البرمجة</label>
+                </li>
+                <li class="task-item">
+                    <input type="checkbox" id="task8">
+                    <label for="task8">إنشاء مدونة تقنية لمشاركة المعرفة</label>
+                </li>
+                <li class="task-item">
+                    <input type="checkbox" id="task9">
+                    <label for="task9">المشاركة في مشاريع مفتوحة المصدر</label>
+                </li>
+                <li class="task-item">
+                    <input type="checkbox" id="task10">
+                    <label for="task10">تعلم لغات برمجة جديدة مثل Rust أو Go</label>
+                </li>
+            </ul>
+        </section>
+        <section class="subscriptions">
+            <h2>خطط الاشتراكات والخصومات</h2>
+            <div class="plans">
+                <div class="plan">
+                    <h3>الخطة الأساسية</h3>
+                    <p class="price">50 جنيه شهرياً</p>
+                    <p class="discount">خصم 10% للأشهر الأولى!</p>
+                    <ul>
+                        <li>وصول إلى المحتوى الأساسي</li>
+                        <li>دعم فني محدود</li>
+                    </ul>
+                    <button class="btn" onclick="window.location.href='payment.html'"><i class="fas fa-credit-card"></i> اشترك الآن</button>
+                </div>
+                <div class="plan featured">
+                    <h3>الخطة المتقدمة</h3>
+                    <p class="price">100 جنيه شهرياً</p>
+                    <p class="discount">خصم 20% للعام الأول!</p>
+                    <ul>
+                        <li>وصول كامل إلى جميع المحتويات</li>
+                        <li>دعم فني كامل</li>
+                        <li>تحديثات شهرية</li>
+                    </ul>
+                    <button class="btn" onclick="window.location.href='payment.html'"><i class="fas fa-star"></i> اشترك الآن</button>
+                </div>
+                <div class="plan">
+                    <h3>الخطة المهنية</h3>
+                    <p class="price">200 جنيه شهرياً</p>
+                    <p class="discount">خصم 15% للفرق!</p>
+                    <ul>
+                        <li>جميع مزايا الخطة المتقدمة</li>
+                        <li>استشارات شخصية</li>
+                        <li>أدوات إضافية</li>
+                    </ul>
+                    <button class="btn" onclick="window.location.href='payment.html'"><i class="fas fa-crown"></i> اشترك الآن</button>
+                </div>
+            </div>
+        </section>
+        <section class="gallery">
+            <h2>معرض الصور</h2>
+            <div class="gallery-controls">
+                <input type="file" id="gallery-upload" accept="image/*" multiple aria-label="اختر صوراً للمعرض">
+                <button class="btn" id="add-to-gallery-btn">إضافة إلى المعرض</button>
+                <div id="upload-preview" class="upload-preview" aria-live="polite"></div>
+                <p class="note">يمكنك اختيار صور متعددة. يتم حفظ الصور مؤقتاً في المتصفح.</p>
+            </div>
+            <div class="gallery-grid" id="gallery-grid">
+                <figure><img src="https://photos.google.com/photo/AF1QipON4_SGRcbjomG58ppcPf75xTDfhqfShVISya_S" alt="مهندس برمجيات يعمل" onerror="this.src='https://via.placeholder.com/400x300?text=Software+Engineer'"><figcaption>تطوير برمجيات</figcaption></figure>
+                <figure><img src="https://source.unsplash.com/400x300/?coding,computer,developer&sig=4" alt="كتابة كود" onerror="this.src='https://via.placeholder.com/400x300?text=Coding'"><figcaption>كتابة كود</figcaption></figure>
+                <figure><img src="https://source.unsplash.com/400x300/?team,meeting,developer&sig=5" alt="عمل فريق" onerror="this.src='https://via.placeholder.com/400x300?text=Team'"><figcaption>عمل فريق</figcaption></figure>
+                <figure><img src="https://source.unsplash.com/400x300/?laptop,desk,programmer&sig=6" alt="مراجعة كود" onerror="this.src='https://via.placeholder.com/400x300?text=Code+Review'"><figcaption>مراجعة كود</figcaption></figure>
+            </div>
+            <p class="tip">استبدل الصور داخل مجلد <code>images/</code> بصورك الحقيقية.</p>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <img src="images/logo.svg" alt="logo" width="36">
+                <p><strong>عمرو عبدالحميد الشبراوي</strong><br>مهندس برمجيات — تطوير واجهات وتطبيقات حديثة</p>
+            </div>
+            <div class="footer-links">
+                <a href="about.html">حولي</a>
+                <a href="projects.html">المشاريع</a>
+                <a href="contact.html">اتصل بي</a>
+            </div>
+            <div class="footer-contact">
+                <p>البريد: amro.elshabrawy@example.com</p>
+                <p>هاتف: 01095734380</p>
+            </div>
+            <div class="footer-social">
+                <p>تابعني:</p>
+                <div class="social-icons footer-icons">
+                    <a class="social-icon" href="https://instagram.com/yourhandle" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm6-.5a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+                    </a>
+                    <a class="social-icon" href="https://facebook.com/yourhandle" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8.1v-2.9h2.4V9.2c0-2.4 1.4-3.7 3.6-3.7 1 0 2 .08 2 .08v2.2h-1.1c-1.1 0-1.4.7-1.4 1.4v1.7h2.4l-.4 2.9h-2v7A10 10 0 0 0 22 12z"/></svg>
+                    </a>
+                    <a class="social-icon" href="https://twitter.com/yourhandle" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M22 5.8c-.6.3-1.1.5-1.8.7.6-.4 1.1-1 1.3-1.7-.6.4-1.3.7-2 .9C18.7 4.7 17.8 4 16.7 4c-1.6 0-2.9 1.3-2.9 2.9 0 .2 0 .5.1.7C10 7.6 7 6 5 3.7c-.3.5-.4 1.1-.4 1.8 0 1.2.6 2.2 1.6 2.8-.5 0-1-.1-1.4-.4v.1c0 1.6 1.1 2.9 2.6 3.2-.3.1-.6.1-.9.1-.2 0-.4 0-.6-.1.4 1.2 1.6 2.1 3.1 2.1-1.1.9-2.4 1.4-3.9 1.4H6c1.5.9 3.3 1.4 5.2 1.4 6.2 0 9.6-5.1 9.6-9.6v-.4c.7-.5 1.2-1.2 1.7-2z"/></svg>
+                    </a>
+                    <a class="social-icon" href="https://linkedin.com/in/yourhandle" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M6.94 6.5A1.94 1.94 0 1 1 6.94 2.62 1.94 1.94 0 0 1 6.94 6.5zM4 8.98h6v12H4v-12zM14.5 9c1.8 0 3 1 3 3.1v8.9h-4v-7c0-1-.4-1.5-1-1.5s-1 .6-1 1.5v7H9V9h4v1.3c.5-.8 1.4-1.3 1.9-1.3z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="year"></span> عمرو عبدالحميد الشبراوي. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+    <script>
+        window.onload = function() {
+            const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+            if (currentUser) {
+                document.getElementById('user-name').textContent = currentUser.name;
+                document.getElementById('user-email').textContent = currentUser.email;
+                document.getElementById('user-mobile').textContent = currentUser.mobile;
+                document.getElementById('user-date').textContent = currentUser.date;
+                document.getElementById('user-status').textContent = currentUser.status === 'active' ? 'نشط' : 'غير نشط';
+                document.getElementById('user-info').style.display = 'block';
+            }
+
+            // Gallery upload support
+            loadGalleryFromStorage();
+
+            const uploadInput = document.getElementById('gallery-upload');
+            const addBtn = document.getElementById('add-to-gallery-btn');
+
+            if (uploadInput) uploadInput.addEventListener('change', handleUploadPreview);
+            if (addBtn) addBtn.addEventListener('click', addSelectedImagesToGallery);
+        };
+
+        // -------- Gallery Upload / Storage Helpers --------
+        let selectedUploads = []; // array of {src, name}
+
+        function handleUploadPreview(event) {
+            const preview = document.getElementById('upload-preview');
+            preview.innerHTML = '';
+            selectedUploads = [];
+            const files = Array.from(event.target.files).slice(0, 10);
+            files.forEach(file => {
+                if (!file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const src = e.target.result;
+                    selectedUploads.push({src, name: file.name});
+                    const div = document.createElement('div');
+                    div.className = 'preview-item';
+                    div.innerHTML = `<img src="${src}" alt="${file.name}"><button class="remove-btn" title="إزالة">×</button>`;
+                    const removeBtn = div.querySelector('.remove-btn');
+                    removeBtn.addEventListener('click', () => {
+                        const idx = selectedUploads.findIndex(s => s.src === src);
+                        if (idx !== -1) selectedUploads.splice(idx,1);
+                        div.remove();
+                    });
+                    preview.appendChild(div);
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function addSelectedImagesToGallery() {
+            if (selectedUploads.length === 0) {
+                alert('اختر صورة واحدة على الأقل لإضافتها.');
+                return;
+            }
+            let galleryImages = JSON.parse(localStorage.getItem('galleryImages')) || [];
+            selectedUploads.forEach(item => {
+                galleryImages.unshift({src: item.src, caption: item.name || 'صورة مضافة'});
+            });
+            try {
+                localStorage.setItem('galleryImages', JSON.stringify(galleryImages));
+            } catch (e) {
+                alert('تعذر حفظ الصور في التخزين المحلي (مساحة كافية؟).');
+                return;
+            }
+            loadGalleryFromStorage();
+            // clear preview and input
+            selectedUploads = [];
+            document.getElementById('upload-preview').innerHTML = '';
+            const uploadInput = document.getElementById('gallery-upload');
+            if (uploadInput) uploadInput.value = '';
+            alert('تم إضافة الصور إلى المعرض.');
+        }
+
+        function loadGalleryFromStorage() {
+            const galleryGrid = document.getElementById('gallery-grid');
+            if (!galleryGrid) return;
+            // Remove previously rendered stored items
+            Array.from(galleryGrid.querySelectorAll('figure[data-stored="true"]')).forEach(el => el.remove());
+            const galleryImages = JSON.parse(localStorage.getItem('galleryImages')) || [];
+            galleryImages.forEach((img, idx) => {
+                const fig = document.createElement('figure');
+                fig.setAttribute('data-stored', 'true');
+                fig.innerHTML = `<img src="${img.src}" alt="${img.caption}"><figcaption>${img.caption}</figcaption><button class="delete-btn" data-index="${idx}" title="حذف">حذف</button>`;
+                const deleteBtn = fig.querySelector('.delete-btn');
+                deleteBtn.addEventListener('click', () => {
+                    if (!confirm('هل تريد حذف هذه الصورة من المعرض؟')) return;
+                    deleteGalleryImage(idx);
+                });
+                galleryGrid.prepend(fig);
+            });
+        }
+
+        function deleteGalleryImage(index) {
+            let galleryImages = JSON.parse(localStorage.getItem('galleryImages')) || [];
+            if (index < 0 || index >= galleryImages.length) return;
+            galleryImages.splice(index,1);
+            localStorage.setItem('galleryImages', JSON.stringify(galleryImages));
+            loadGalleryFromStorage();
+        }
+
+        function logout() {
+            sessionStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+    </script>
+    <script>
+        // footer year
+        document.getElementById('year').textContent = new Date().getFullYear();
+        // simple menu toggle for small screens
+        document.querySelectorAll('.menu-toggle').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const nav = document.querySelector('.main-nav ul');
+                if (nav) nav.style.display = nav.style.display === 'flex' ? 'none' : 'flex';
+            });
+        });
+    </script>
+    <script src="theme.js"></script>
+</body>
+</html></content>

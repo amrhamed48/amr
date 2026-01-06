@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscribers - Amr Abdelhamid El-Shabrawy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="en">
+    <header>
+        <nav>
+            <ul>
+                <li><a href="home-en.html">Home</a></li>
+                <li><a href="about-en.html">About</a></li>
+                <li><a href="projects-en.html">Projects</a></li>
+                <li><a href="contact-en.html">Contact</a></li>
+                <li><a href="admin-en.html">Admin</a></li>
+                <li><a href="subscribers-en.html">Subscribers</a></li>
+                <li><a href="index.html">Login</a></li>
+                <li><a href="subscribers.html">العربية</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </header>
+    <main>
+        <section class="subscribers">
+            <h1>Subscriber List</h1>
+            <p>Here is a list of all registered users in the system.</p>
+            <button class="btn" onclick="loadSubscribers()">Refresh List</button>
+            <table class="subscriber-table" id="subscriber-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Registration Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody id="subscriber-tbody">
+                    <!-- Data will be added dynamically -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Amr Abdelhamid El-Shabrawy Engineer. All rights reserved.</p>
+    </footer>
+    <script>
+        function loadSubscribers() {
+            const tbody = document.getElementById('subscriber-tbody');
+            tbody.innerHTML = ''; // Clear previous content
+            let subscribers = JSON.parse(localStorage.getItem('subscribers'));
+
+            if (!localStorage.getItem('subscribers')) {
+                // Default data for the first time only
+                subscribers = [
+                    { name: 'Ahmed Mohamed', email: 'ahmed@example.com', mobile: '0123456789', status: 'active', date: '2023-01-15', device: { userAgent: 'Default', platform: 'Unknown', language: 'en', cookieEnabled: true, screenWidth: 1920, screenHeight: 1080, timestamp: '2023-01-15T00:00:00.000Z' } },
+                    { name: 'Fatma Ali', email: 'fatima@example.com', mobile: '0987654321', status: 'active', date: '2023-02-20', device: { userAgent: 'Default', platform: 'Unknown', language: 'en', cookieEnabled: true, screenWidth: 1920, screenHeight: 1080, timestamp: '2023-02-20T00:00:00.000Z' } },
+                    { name: 'Mohamed Hassan', email: 'mohamed@example.com', mobile: '0555123456', status: 'disabled', date: '2023-03-10', device: { userAgent: 'Default', platform: 'Unknown', language: 'en', cookieEnabled: true, screenWidth: 1920, screenHeight: 1080, timestamp: '2023-03-10T00:00:00.000Z' } },
+                    { name: 'Sara Ahmed', email: 'sara@example.com', mobile: '0777888999', status: 'active', date: '2023-04-05', device: { userAgent: 'Default', platform: 'Unknown', language: 'en', cookieEnabled: true, screenWidth: 1920, screenHeight: 1080, timestamp: '2023-04-05T00:00:00.000Z' } },
+                    { name: 'Ali Mahmoud', email: 'ali@example.com', mobile: '0111223344', status: 'active', date: '2023-05-12', device: { userAgent: 'Default', platform: 'Unknown', language: 'en', cookieEnabled: true, screenWidth: 1920, screenHeight: 1080, timestamp: '2023-05-12T00:00:00.000Z' } }
+                ];
+                localStorage.setItem('subscribers', JSON.stringify(subscribers));
+            }
+
+            if (subscribers && subscribers.length > 0) {
+                subscribers.forEach((subscriber, index) => {
+                    const statusText = subscriber.status === 'active' ? 'Active' : 'Disabled';
+                    const toggleText = subscriber.status === 'active' ? 'Disable' : 'Enable';
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${subscriber.name}</td>
+                        <td>${subscriber.email || 'Not specified'}</td>
+                        <td>${subscriber.mobile || 'Not specified'}</td>
+                        <td>${subscriber.date}</td>
+                        <td>${statusText}</td>
+                        <td>
+                            <button class="btn-small" onclick="toggleStatus(${index})">${toggleText}</button>
+                            <button class="btn-small delete" onclick="deleteSubscriber(${index})">Delete</button>
+                        </td>
+                        <td><button class="btn-small" onclick="showDetails(${index})">View</button></td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            }
+        }
+
+        window.onload = loadSubscribers;
+
+        function toggleStatus(index) {
+            let subscribers = JSON.parse(localStorage.getItem('subscribers')) || [];
+            subscribers[index].status = subscribers[index].status === 'active' ? 'disabled' : 'active';
+            localStorage.setItem('subscribers', JSON.stringify(subscribers));
+            loadSubscribers(); // Reload the table
+        }
+
+        function deleteSubscriber(index) {
+            if (confirm('Are you sure you want to delete this subscriber?')) {
+                let subscribers = JSON.parse(localStorage.getItem('subscribers')) || [];
+                subscribers.splice(index, 1);
+                localStorage.setItem('subscribers', JSON.stringify(subscribers));
+                loadSubscribers(); // Reload the table
+            }
+        }
+
+        function showDetails(index) {
+            const subscribers = JSON.parse(localStorage.getItem('subscribers')) || [];
+            const subscriber = subscribers[index];
+            if (subscriber && subscriber.device) {
+                const device = subscriber.device;
+                alert(`Device data for ${subscriber.name}:
+- Browser: ${device.userAgent}
+- Platform: ${device.platform}
+- Language: ${device.language}
+- Cookies Enabled: ${device.cookieEnabled}
+- Screen Size: ${device.screenWidth}x${device.screenHeight}
+- Timestamp: ${device.timestamp}`);
+            } else {
+                alert('No device data available.');
+            }
+        }
+    </script>
+    <script src="theme.js"></script>
+</body>
+</html></content>
+<parameter name="filePath">c:\Users\Laptop\Desktop\login C++\login project\subscribers-en.html</parameter>

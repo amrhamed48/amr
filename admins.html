@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الإداريين - عمرو عبدالحميد الشبراوي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="home.html">الرئيسية</a></li>
+                <li><a href="about.html">حولي</a></li>
+                <li><a href="projects.html">المشاريع</a></li>
+                <li><a href="contact.html">اتصل بي</a></li>
+                <li><a href="admin.html">الإدارة</a></li>
+                <li><a href="subscribers.html">المشتركون</a></li>
+                <li><a href="index.html">تسجيل الدخول</a></li>
+                <li><a href="home-en.html">English</a></li>
+            </ul>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
+    </header>
+    <main>
+        <section class="subscribers">
+            <h1>إدارة الإداريين</h1>
+            <table id="admins-table">
+                <thead>
+                    <tr>
+                        <th>الاسم</th>
+                        <th>البريد الإلكتروني</th>
+                        <th>تاريخ التسجيل</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- سيتم ملؤها ديناميكياً -->
+                </tbody>
+            </table>
+            <button class="btn" onclick="loadAdmins()">تحديث القائمة</button>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 عمرو عبدالحميد الشبراوي المهندس. جميع الحقوق محفوظة.</p>
+    </footer>
+    <script>
+        function loadAdmins() {
+            const admins = JSON.parse(localStorage.getItem('admins')) || [];
+            const tbody = document.querySelector('#admins-table tbody');
+            tbody.innerHTML = ''; // مسح المحتوى السابق
+
+            admins.forEach((admin, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${admin.username}</td>
+                    <td>${admin.email}</td>
+                    <td>${admin.date}</td>
+                    <td>
+                        <button onclick="deleteAdmin(${index})">حذف</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function deleteAdmin(index) {
+            if (confirm('هل أنت متأكد من حذف هذا الإداري؟')) {
+                const admins = JSON.parse(localStorage.getItem('admins')) || [];
+                admins.splice(index, 1);
+                localStorage.setItem('admins', JSON.stringify(admins));
+                loadAdmins(); // إعادة تحميل القائمة
+            }
+        }
+
+        // تحميل الإداريين عند تحميل الصفحة
+        window.onload = loadAdmins;
+    </script>
+    <script src="theme.js"></script>
+</body>
+</html>

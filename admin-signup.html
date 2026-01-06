@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل إداري - عمرو عبدالحميد الشبراوي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+    <div class="container">
+        <h1>تسجيل إداري</h1>
+        <div class="form-container">
+            <div id="admin-signup-form" class="form active">
+                <h2>إنشاء حساب إداري</h2>
+                <form action="#" method="post" onsubmit="return handleAdminSignup()">
+                    <div class="input-group">
+                        <label for="admin-username">اسم المستخدم:</label>
+                        <input type="text" id="admin-username" name="username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-email">البريد الإلكتروني:</label>
+                        <input type="email" id="admin-email" name="email" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="admin-password">كلمة المرور:</label>
+                        <input type="password" id="admin-password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn">تسجيل</button>
+                </form>
+                <p><a href="admin-login.html">لديك حساب بالفعل؟ تسجيل الدخول</a></p>
+            </div>
+        </div>
+    </div>
+    <script>
+        function handleAdminSignup() {
+            const username = document.getElementById('admin-username').value;
+            const email = document.getElementById('admin-email').value;
+            const password = document.getElementById('admin-password').value;
+
+            if (username && email && password) {
+                // حفظ في localStorage منفصل للإداريين
+                let admins = JSON.parse(localStorage.getItem('admins')) || [];
+                const newAdmin = {
+                    username: username,
+                    email: email,
+                    password: password,
+                    date: new Date().toLocaleDateString('ar-EG')
+                };
+                admins.push(newAdmin);
+                localStorage.setItem('admins', JSON.stringify(admins));
+
+                console.log('تم حفظ الإداري الجديد:', newAdmin);
+                alert('تم التسجيل الإداري بنجاح! يمكنك الآن تسجيل الدخول.');
+                window.location.href = 'admin-login.html';
+                return false;
+            } else {
+                alert('يرجى ملء جميع الحقول.');
+                return false;
+            }
+        }
+    </script>
+    <script src="theme.js"></script>
+</body>
+</html></content>

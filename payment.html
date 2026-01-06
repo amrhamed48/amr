@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الدفع - عمرو عبدالحميد الشبراوي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- PayPal SDK -->
+    <script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=EGP"></script>
+</head>
+<body class="login-page">
+    <a href="home.html" class="back-link">العودة إلى الرئيسية</a>
+    <div class="container">
+        <h1>الدفع للاشتراك</h1>
+        <div class="form-container">
+            <div id="payment-form" class="form active">
+                <h2>اختر طريقة الدفع</h2>
+                <form action="#" method="post" onsubmit="return processPayment()">
+                    <div class="input-group">
+                        <label for="plan">الخطة المختارة:</label>
+                        <select id="plan" name="plan" required>
+                            <option value="basic">الخطة الأساسية - 50 جنيه</option>
+                            <option value="advanced">الخطة المتقدمة - 100 جنيه</option>
+                            <option value="professional">الخطة المهنية - 200 جنيه</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>طريقة الدفع:</label>
+                        <div class="payment-methods">
+                            <label>
+                                <input type="radio" name="payment-method" value="bank" required>
+                                <i class="fas fa-university"></i> حساب بنكي
+                            </label>
+                            <label>
+                                <input type="radio" name="payment-method" value="wallet">
+                                <i class="fas fa-wallet"></i> محفظة إلكترونية
+                            </label>
+                            <label>
+                                <input type="radio" name="payment-method" value="paypal">
+                                <i class="fab fa-paypal"></i> PayPal
+                            </label>
+                        </div>
+                    </div>
+                    <div id="bank-details" class="payment-details" style="display: none;">
+                        <div class="input-group">
+                            <label for="account-number">رقم الحساب البنكي:</label>
+                            <input type="text" id="account-number" name="account-number">
+                        </div>
+                        <div class="input-group">
+                            <label for="bank-name">اسم البنك:</label>
+                            <input type="text" id="bank-name" name="bank-name">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn"><i class="fas fa-shopping-cart"></i> ادفع الآن</button>
+                    <div id="paypal-button-container" style="display: none;"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        function updateAmount() {
+            const plan = document.getElementById('plan').value;
+            let amount = 0;
+            if (plan === 'basic') amount = 50;
+            else if (plan === 'advanced') amount = 100;
+            else if (plan === 'professional') amount = 200;
+            document.getElementById('amount').value = amount;
+            renderPayPalButton(amount);
+        }
+
+        function renderPayPalButton(amount) {
+            document.getElementById('paypal-button-container').innerHTML = '';
+            paypal.Buttons({
+                createOrder: function(data, actions) {
+                    return actions.order.create({
+                        purchase_units: [{
+                            amount: {
+                                value: amount.toString()
+                            }
+                        }]
+                    });
+                },
+                onApprove: function(data, actions) {
+                    return actions.order.capture().then(function(details) {
+                        alert('تم الدفع بنجاح! شكراً لك ' + details.payer.name.given_name);
+                        window.location.href = 'home.html';
+                    });
+                }
+            }).render('#paypal-button-container');
+        }
+
+        document.getElementById('plan').addEventListener('change', updateAmount);
+        updateAmount(); // تحديث عند التحميل
+
+        document.querySelectorAll('input[name="payment-method"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.getElementById('bank-details').style.display = this.value === 'bank' ? 'block' : 'none';
+                document.getElementById('wallet-details').style.display = this.value === 'wallet' ? 'block' : 'none';
+                const paypalContainer = document.getElementById('paypal-button-container');
+                paypalContainer.style.display = this.value === 'paypal' ? 'block' : 'none';
+            });
+        });
+
+    </script>
+    <script src="theme.js"></script>
+</body>
+</html>
